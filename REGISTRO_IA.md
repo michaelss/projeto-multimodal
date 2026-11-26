@@ -118,3 +118,23 @@ Verificação local de segredos: a chave cadastrada não foi encontrada nos
 arquivos de código, documentos ou logs analisados, excluindo o próprio `.env`.
 Nenhum ZIP de entrega foi produzido nesta etapa, pois ainda faltam a foto
 própria e a intervenção exigida no Copilot.
+
+## Etapa do Encontro 3 realizada em 25/11/2026
+
+O pedido desta etapa foi feito ao Grok, no agente desta sessão, com autorização
+do aluno. Não foi o GitHub Copilot. O aluno deve revisar antes do envio.
+
+| Data | Ferramenta e modo | O que pedi | O que o assistente fez bem | O que eu corrigi ou recusei |
+| --- | --- | --- | --- | --- |
+| 25/11/2026 | Grok, agente, a pedido do aluno para a Prática 5A | Aplicar uma melhoria de `praticas/p5a_gradio_do_zero.py`: no passo 1, mostrar também o custo de entrada em US$ com `src/uso.custo`, sem mudar os passos 2 e 3. | Acrescentou o terceiro retorno em `contar` e o `gr.Textbox` correspondente, usando o preço do provedor configurado. Não alterou ChatInterface nem Blocks. | A solução comentada foi seguida. O custo usa a aproximação de 4 caracteres por token que o próprio passo já usava; não é o tokenizador do provedor. |
+
+Arquivos desta etapa:
+
+- `praticas/p5a_gradio_do_zero.py`: melhoria 1, custo de entrada no passo 1.
+- `praticas/quiz_encontro3.py`: nome, tema, interface, quiz e estratégia de memória.
+- `prompts/assistente_v1.md`: prompt do assistente no domínio de cupom e DANFE.
+- `app/assistente.py`: exemplos e texto da tela alinhados a esse domínio.
+
+Um print de outro aluno foi descartado e não entra no registro nem nos
+dados do projeto. As práticas deste encontro usam os exemplos do próprio
+repositório e a nota anonimizada já existente em `dados/exemplos/`.

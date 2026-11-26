@@ -11,7 +11,9 @@ __pycache__/
 # Saídas geradas e dados privados
 logs/
 dados/privados/
+dados/saidas/
 test-input/
+.gradio/
 
 # Sistema operacional e editores
 .DS_Store
