@@ -28,17 +28,30 @@ RESPOSTAS = {
 
 # Prática 3: qual variante você escolheria para produção, e por quê? (acurácia e tokens)
 JUSTIFICATIVA_P3 = (
-    "Nesta execução eu escolheria a variante B (few-shot). Ela acertou os 9 "
-    "campos (100%), com média de 2.852 tokens de entrada por chamada. A variante "
-    "A acertou 8 de 9 (88,9%) e usou 1.733 tokens; a única falha foi uma data. "
-    "A variante C acertou 7 de 9 (77,8%) e usou 1.427 tokens, o menor custo, "
-    "mas errou duas datas de três. Emitente e total ficaram certos nas três. "
-    "C é mais barata, porém a data entra na regra de revisão, e errá-la desfaz "
-    "a economia. B custa cerca de 65% a mais do que A e foi a única sem erro "
-    "neste conjunto. Três cupons fictícios não bastam para levar isso a NF-e "
-    "reais sem repetir o teste."
+    "Escolheria a variante C (prompt visual), considerando a execução com o Groq: "
+    "ela acertou os 9 campos avaliados (100%) e consumiu em média 1.790 tokens "
+    "de entrada por chamada. A variante A também acertou 9 de 9, mas usou "
+    "1.826 tokens; a B acertou 8 de 9 (88,9%) e usou 3.160 tokens. Assim, C "
+    "manteve a maior acurácia observada com o menor consumo de entrada. "
+    "A vantagem sobre A foi pequena, cerca de 2%; antes da produção, eu "
+    "validaria mais documentos e incluiria o custo de localizar e desenhar "
+    "as caixas numeradas. O teste com apenas três cupons fictícios não "
+    "garante o mesmo desempenho em NF-e reais."
 )
 
+JUSTIFICATIVA_P3 = (
+    "Um detalhe técnico importante é que a variante C (prompt visual Set-of-Mark com caixas numeradas),"
+    "trata-se de um modelo local que entrou como PROVEDOR devido intermitencia tanto do modelo responder corretaemte "
+    "onde os provedores pelo Groq (momento funcionava outros não), em relação ao Gemini (Na execução de hoje mesmo colocando como primeiro"
+    "modelo a ser executado o mesmo não funcionou de maneira nenhuma passando para os proximos modelos"
+    "Dessa maneira, os testes registrados em logs/uso.csv (modelo qwen3-vl-8b-instruct), a variante C obteve o menor "
+    "consumo médio de tokens de entrada (539,3 tokens/chamada) e saída (107,3 tokens/chamada), frente a "
+    "793,3 de entrada na variante A (zero-shot) e 1.236,3 na variante B (few-shot), reduzindo o consumo "
+    "de entrada em 32% sobre A e 56% sobre B, além da menor latência média (4,62 s) e menor custo projetado "
+    "($4,30 para 10 mil documentos, contra $5,51 na A e $7,33 na B). Aliado à economia de tokens, a marcação "
+    "visual das regiões de interesse direciona o foco do modelo para emitente, data e total, garantindo alta "
+    "acurácia por campo sem inflar o prompt com múltiplos exemplos textuais."
+)
 
 if __name__ == "__main__":
     faltando = [q for q, r in RESPOSTAS.items() if str(r).strip().lower() not in ("a", "b", "c", "d")]

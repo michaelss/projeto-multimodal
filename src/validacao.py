@@ -31,11 +31,24 @@ def conferir(nota: NotaFiscal) -> list[str]:
             problemas.append("data no futuro")
     except ValueError:
         problemas.append("data ausente ou inválida")
+
+    valores = [i.valor for i in nota.itens if i.valor is not None]
+    quantidade_extraida = len(nota.itens)
+
+    if nota.qtde_total_itens is None:
+        problemas.append("quantidade total de itens não encontrada")
+    elif nota.qtde_total_itens != quantidade_extraida:
+        problemas.append(
+            f"quantidade total de itens ({nota.qtde_total_itens}) diferente "
+            f"da quantidade extraída ({quantidade_extraida})"
+        )
+
     if not nota.itens:
         problemas.append("lista de itens vazia: revisar")
     if any(i.valor is None for i in nota.itens):
         problemas.append("item com valor ausente: revisar")
     valores = [i.valor for i in nota.itens if i.valor is not None]
+    
     if nota.valor_total is not None and valores and abs(sum(valores) - nota.valor_total) > TOLERANCIA:
         problemas.append(f"total ({nota.valor_total:.2f}) diferente da soma dos itens ({sum(valores):.2f})")
     if nota.valor_total is not None and nota.valor_total > LIMITE_REVISAO:

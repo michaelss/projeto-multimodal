@@ -18,19 +18,26 @@ PROVEDOR = os.getenv("PROVEDOR", "groq")
 # Os nomes de modelos mudam com frequência; se der "model not found", confira a documentação.
 PROVEDORES = {
     "groq": {"base_url": "https://api.groq.com/openai/v1", "chave": "GROQ_API_KEY",
-             "modelo": "qwen/qwen3.8-27b", "max_imagens": 3, "stt": "whisper-large-v3-turbo"},
+             "modelo": "qwen/qwen3.8-27b", "max_imagens": 3, "stt": "whisper-large-v3-turbo"
+    },
     "gemini": {"base_url": "https://generativelanguage.googleapis.com/v1beta/openai/", "chave": "GEMINI_API_KEY",
-               "modelo": "gemini-3.8-flash", "max_imagens": 10},
+               "modelo": "gemini-3.8-flash", "max_imagens": 10
+    },
     "openai": {"base_url": None, "chave": "OPENAI_API_KEY",
-               "modelo": "gpt-4o-mini", "max_imagens": 10, "stt": "gpt-4o-mini-transcribe"},
+               "modelo": "gpt-4o-mini", "max_imagens": 10, "stt": "gpt-4o-mini-transcribe"
+    },
+    "lmstudio": {"base_url": "http://localhost:1234/v1", "chave": "LMSTUDIO_API_KEY",
+               "modelo": "qwen3-vl-8b-instruct", "max_imagens": 10
+    },
+
 }
 
 # Preços de referência em US$ por milhão de tokens (entrada, saída), plano pago, nov. 2026.
 # Confira a página de preços do provedor antes de usar em uma estimativa real.
-PRECOS = {"groq": (0.80, 4.00), "gemini": (0.75, 3.75), "openai": (0.15, 0.60)}
+PRECOS = {"groq": (0.80, 4.00), "gemini": (0.75, 3.75), "openai": (0.15, 0.60), "lmstudio": (0.40, 2.00)}
 
 # Transcrição de áudio (Encontro 3): US$ por hora de áudio. O Groq cobra no mínimo 10 s por pedido.
-PRECOS_AUDIO = {"groq": 0.04, "openai": 0.18}
+PRECOS_AUDIO = {"groq": 0.04, "openai": 0.18, "lmstudio": 0.35}
 
 # Síntese de fala (Encontro 3): voz em português do serviço gratuito usado no protótipo (edge-tts)
 VOZ = os.getenv("VOZ", "pt-BR-FranciscaNeural")
