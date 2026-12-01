@@ -5,7 +5,7 @@ Preencha os campos abaixo e rode:
 As perguntas estão em praticas/QUIZ3.md.
 """
 
-ALUNO = "Marcelo Ribeiro de Oliveira Mello"            # seu nome completo
+ALUNO = "Michael Schuenck dos Santos"            # seu nome completo
 MATRICULA = ""        # opcional
 
 # Trabalho Orientado: o tema (pode ter mudado desde o Encontro 2) e a interface que você imagina.

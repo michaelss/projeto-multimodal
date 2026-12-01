@@ -26,7 +26,7 @@ from src.documentos import preparar_pdf  # noqa: E402
 from src.midia import gerar_cupom, mensagem  # noqa: E402
 from src.prompts import carregar  # noqa: E402
 
-SISTEMA, _ = carregar("assistente_v1")
+SISTEMA, _ = carregar("assistente_ata")
 MAX_TURNOS = 4                 # janela: as últimas 4 trocas (pergunta e resposta)
 
 CUPOM = PASTA_DADOS / "exemplos" / "cupom_exemplo.png"

@@ -18,3 +18,4 @@ test-input/
 # Sistema operacional e editores
 .DS_Store
 Thumbs.db
+.vscode/
